@@ -720,7 +720,7 @@ document.getElementById("o-custom").addEventListener("input", updateOrderUI);
 SIZES.forEach(s=>document.getElementById("q-"+s).addEventListener("change", updateOrderUI));
 document.querySelectorAll('input[name="amt"]').forEach(r=>r.addEventListener("change", updateOrderUI));
 
-applyLang("de"); tick(); setInterval(tick,30000); updateOrderUI();
+applyLang(/^de/i.test(navigator.language || "") ? "de" : "es"); tick(); setInterval(tick,30000); updateOrderUI();
 var isPreview=/(?:[?&#])preview\b/i.test(location.search + location.hash);
 if(CONFIG.comingSoon && !isPreview){ document.getElementById("soon").hidden=false; document.body.style.overflow="hidden"; }
 </script>
