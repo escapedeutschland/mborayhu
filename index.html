@@ -206,7 +206,7 @@
      ============================================================ -->
 <script>
 const CONFIG = {
-  comingSoon:  true,                           // true = Teaser-Seite; auf false = Aktion ist LIVE
+  comingSoon:  false,                          // true = Teaser-Seite; auf false = Aktion ist LIVE
 
   instagram:   "https://instagram.com/escape.deutschland",
   handle:      "@escape.deutschland",
@@ -220,7 +220,7 @@ const CONFIG = {
   sizes:       "S · M · L · XL · XXL",
   material:    "100% Baumwolle",
 
-  deadline:    "2026-11-30T23:59:00",          // Bestellschluss — PLATZHALTER, vor Launch aufs echte Datum setzen!
+  deadline:    "",                             // leer = Aktion läuft offen (kein Countdown); später Datum eintragen z.B. "2026-12-10T23:59:00" → Countdown + Bestellschluss aktiv
   production:  { es:"aprox. 1–2 semanas", de:"ca. 1–2 Wochen" },   // Produktion lt. Hersteller 7 Tage + Puffer/Versand
 
   whatsapp:    "4915222487351",                // WhatsApp für Comprobantes (deutsche Nummer, Ländercode 49)
@@ -606,6 +606,9 @@ function fillDynamic(){
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-lang]"); if(b) applyLang(b.dataset.lang); });
 
 function tick(){
+  const cdEl=document.querySelector(".cd");
+  if(!CONFIG.deadline){ if(cdEl) cdEl.hidden=true; return; }
+  if(cdEl) cdEl.hidden=false;
   const end=new Date(CONFIG.deadline).getTime(), now=Date.now();
   let diff=Math.max(0,end-now);
   const d=Math.floor(diff/86400000); diff-=d*86400000;
