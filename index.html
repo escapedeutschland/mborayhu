@@ -234,10 +234,10 @@ const CONFIG = {
 
   bank: {
     bankName: "Itaú",
-    holder:   "MAXIME CHRISTALLE",
+    holder:   "MARCO CHRISTALLE",             // so ist das Konto bei Itaú registriert (lt. Bankberaterin)
     account:  "25395534",
     alias:    "",                              // SIPAP-Alias (optional) — leer = Zeile wird ausgeblendet
-    ci:       ""                               // C.I./Documento des Titulars (optional) — leer = ausgeblendet
+    ci:       "9525505"                        // C.I. des Titulars lt. Bank — wird für Überweisungen benötigt
   }
 };
 </script>
@@ -489,7 +489,7 @@ const T = {
     o_wa_btn:"Enviar comprobante por WhatsApp",
     pay_eye:"Pago", pay_h:"Datos para transferir",
     pay_bank:"Banco", pay_holder:"Titular", pay_acc:"Cuenta",
-    pay_note:"Después de transferir, mandá el comprobante por WhatsApp con tu código de pedido para confirmar. ¿Tu banco te pide el documento del titular? Escribinos por WhatsApp y te lo pasamos al instante.",
+    pay_note:"Después de transferir, mandá el comprobante por WhatsApp con tu código de pedido para confirmar. ¿Algún problema con la transferencia? Escribinos por WhatsApp y lo resolvemos al instante.",
     faq_eye:"Preguntas frecuentes", faq_h:"Preguntas y respuestas",
     f1q:"¿Cuándo recibo mi camiseta?",
     f1a:"Los primeros 50 ya están impresos: confirmado tu pago, tu paquete sale por TSI en pocos días y te mandamos el número de ticket por WhatsApp. Si tu talle ya no está en stock, tu pedido entra en la próxima tanda (<b class='pt'></b>). Todas las novedades en nuestro Instagram @escape.deutschland.",
@@ -553,7 +553,7 @@ const T = {
     o_wa_btn:"Beleg per WhatsApp schicken",
     pay_eye:"Zahlung", pay_h:"Daten für die Überweisung",
     pay_bank:"Bank", pay_holder:"Kontoinhaber", pay_acc:"Konto",
-    pay_note:"Nach der Überweisung schickst du den Beleg per WhatsApp mit deinem Bestellcode, um deine Bestellung zu bestätigen. Fragt deine Bank nach dem Dokument des Kontoinhabers? Schreib uns kurz per WhatsApp, wir schicken es dir sofort.",
+    pay_note:"Nach der Überweisung schickst du den Beleg per WhatsApp mit deinem Bestellcode, um deine Bestellung zu bestätigen. Probleme bei der Überweisung? Schreib uns kurz per WhatsApp, wir lösen das sofort.",
     faq_eye:"Häufige Fragen", faq_h:"Fragen & Antworten",
     f1q:"Wann bekomme ich mein Shirt?",
     f1a:"Die ersten 50 Shirts sind schon gedruckt: Nach Zahlungseingang geht dein Paket innerhalb weniger Tage per TSI raus, die Ticketnummer zum Abholen bekommst du per WhatsApp. Ist deine Größe vergriffen, kommt dein Shirt in die nächste Runde (<b class='pt'></b>). Alle Neuigkeiten auf unserem Instagram @escape.deutschland.",
