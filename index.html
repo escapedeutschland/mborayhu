@@ -251,7 +251,6 @@ const CONFIG = {
   <img class="soon-paw" src="img/paw.png" alt="">
   <div class="soon-brand">MBORAYHU</div>
   <h2 data-i="soon_h">Bald geht's los</h2>
-  <p data-i="soon_p">Die Spendenaktion für die Tiere startet in Kürze.</p>
   <div class="soon-cd" id="soon-cd" hidden>
     <p class="soon-cd-label" data-i="soon_cd">Es geht los in</p>
     <div class="soon-cd-nums">
@@ -260,7 +259,6 @@ const CONFIG = {
       <span><b id="scd-s">–</b> <span data-i="cd_sec">seg</span></span>
     </div>
   </div>
-  <a class="btn btn-inline" id="soon-ig" href="#" target="_blank" rel="noopener" data-i="soon_cta">Auf Instagram folgen</a>
 </div>
 
 <header class="topbar"><div class="wrap">
@@ -510,7 +508,7 @@ const T = {
     trust_eye:"Transparencia", trust_h:"100% para los animales",
     trust_p:"Toda la ganancia va al refugio. Al cerrar la acción publicamos los números y el video de la entrega.",
     closed:"Pedido cerrado · ¡Gracias!",
-    soon_h:"Muy pronto", soon_p:"La acción solidaria por los animales arranca en breve.", soon_cta:"Seguinos en Instagram", soon_cd:"Arranca en", cd_sec:"seg"
+    soon_h:"Muy pronto", soon_cd:"Arranca en", cd_sec:"seg"
   },
   de:{
     badge:"Spenden-Vorbestellung", h1:"Dein Shirt <em>rettet Leben</em>",
@@ -574,7 +572,7 @@ const T = {
     trust_eye:"Transparenz", trust_h:"100% für die Tiere",
     trust_p:"Der gesamte Gewinn geht ans Tierheim. Zum Abschluss veröffentlichen wir die Zahlen und das Video der Übergabe.",
     closed:"Bestellung geschlossen · Danke!",
-    soon_h:"Bald geht's los", soon_p:"Die Spendenaktion für die Tiere startet in Kürze.", soon_cta:"Auf Instagram folgen", soon_cd:"Es geht los in", cd_sec:"Sek"
+    soon_h:"Bald geht's los", soon_cd:"Es geht los in", cd_sec:"Sek"
   }
 };
 
@@ -616,7 +614,6 @@ function fillDynamic(){
   const ig=document.getElementById("ig"); ig.textContent=CONFIG.handle; ig.href=CONFIG.instagram;
   document.getElementById("foot-shelter").textContent = CONFIG.shelterName + " · " + CONFIG.city;
   document.querySelectorAll(".js-order").forEach(a=>{ a.href="#order"; a.removeAttribute("target"); });
-  const sig=document.getElementById("soon-ig"); if(sig) sig.href=CONFIG.instagram;
 }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-lang]"); if(b) applyLang(b.dataset.lang); });
 
