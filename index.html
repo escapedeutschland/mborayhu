@@ -143,6 +143,12 @@
   .soon-lang{position:absolute; top:18px; right:18px; display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden}
   .soon-lang button{font:inherit; font-weight:600; font-size:.78rem; border:0; background:transparent; color:var(--ink-soft); padding:6px 13px; cursor:pointer}
   .soon-lang button.active{background:var(--ink); color:var(--paper)}
+  .soon-cd{margin-bottom:26px}
+  .soon-cd[hidden]{display:none}
+  .soon-cd-label{font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); margin:0 auto 10px}
+  .soon-cd-nums{display:flex; gap:22px; justify-content:center}
+  .soon-cd-nums b{font-family:'Fraunces'; font-size:2rem; font-weight:600; display:block; min-width:2ch}
+  .soon-cd-nums span span{font-size:.75rem; color:var(--ink-soft)}
 
   /* Overlay quote on lifestyle image */
   .imgquote{position:relative}
@@ -206,7 +212,8 @@
      ============================================================ -->
 <script>
 const CONFIG = {
-  comingSoon:  false,                          // true = Teaser-Seite; auf false = Aktion ist LIVE
+  comingSoon:  false,                          // true = Teaser-Seite DAUERHAFT; auf false = Aktion ist LIVE (bzw. startet via launchAt)
+  launchAt:    "2026-12-01T11:45:00-03:00",    // Startzeitpunkt (Paraguay-Zeit): bis dahin Teaser + Countdown, danach öffnet die Seite VON SELBST (leer = kein Auto-Start)
 
   instagram:   "https://instagram.com/escape.deutschland",
   handle:      "@escape.deutschland",
@@ -245,6 +252,14 @@ const CONFIG = {
   <div class="soon-brand">MBORAYHU</div>
   <h2 data-i="soon_h">Bald geht's los</h2>
   <p data-i="soon_p">Die Spendenaktion für die Tiere startet in Kürze.</p>
+  <div class="soon-cd" id="soon-cd" hidden>
+    <p class="soon-cd-label" data-i="soon_cd">Es geht los in</p>
+    <div class="soon-cd-nums">
+      <span><b id="scd-h">–</b> <span data-i="cd_hours">hs</span></span>
+      <span><b id="scd-m">–</b> <span data-i="cd_min">min</span></span>
+      <span><b id="scd-s">–</b> <span data-i="cd_sec">seg</span></span>
+    </div>
+  </div>
   <a class="btn btn-inline" id="soon-ig" href="#" target="_blank" rel="noopener" data-i="soon_cta">Auf Instagram folgen</a>
 </div>
 
@@ -495,7 +510,7 @@ const T = {
     trust_eye:"Transparencia", trust_h:"100% para los animales",
     trust_p:"Toda la ganancia va al refugio. Al cerrar la acción publicamos los números y el video de la entrega.",
     closed:"Pedido cerrado · ¡Gracias!",
-    soon_h:"Muy pronto", soon_p:"La acción solidaria por los animales arranca en breve.", soon_cta:"Seguinos en Instagram"
+    soon_h:"Muy pronto", soon_p:"La acción solidaria por los animales arranca en breve.", soon_cta:"Seguinos en Instagram", soon_cd:"Arranca en", cd_sec:"seg"
   },
   de:{
     badge:"Spenden-Vorbestellung", h1:"Dein Shirt <em>rettet Leben</em>",
@@ -559,7 +574,7 @@ const T = {
     trust_eye:"Transparenz", trust_h:"100% für die Tiere",
     trust_p:"Der gesamte Gewinn geht ans Tierheim. Zum Abschluss veröffentlichen wir die Zahlen und das Video der Übergabe.",
     closed:"Bestellung geschlossen · Danke!",
-    soon_h:"Bald geht's los", soon_p:"Die Spendenaktion für die Tiere startet in Kürze.", soon_cta:"Auf Instagram folgen"
+    soon_h:"Bald geht's los", soon_p:"Die Spendenaktion für die Tiere startet in Kürze.", soon_cta:"Auf Instagram folgen", soon_cd:"Es geht los in", cd_sec:"Sek"
   }
 };
 
@@ -722,7 +737,34 @@ document.querySelectorAll('input[name="amt"]').forEach(r=>r.addEventListener("ch
 
 applyLang(/^de/i.test(navigator.language || "") ? "de" : "es"); tick(); setInterval(tick,30000); updateOrderUI();
 var isPreview=/(?:[?&#])preview\b/i.test(location.search + location.hash);
-if(CONFIG.comingSoon && !isPreview){ document.getElementById("soon").hidden=false; document.body.style.overflow="hidden"; }
+/* Teaser-Sperre: comingSoon=true dauerhaft, ODER launchAt in der Zukunft (öffnet dann von selbst) */
+function launchLeft(){ return CONFIG.launchAt ? new Date(CONFIG.launchAt).getTime() - Date.now() : 0; }
+var soonTimer = null;
+function soonTick(){
+  const left = launchLeft();
+  if(!CONFIG.comingSoon && left <= 0){
+    document.getElementById("soon").hidden = true;
+    document.body.style.overflow = "";
+    if(soonTimer) clearInterval(soonTimer);
+    return;
+  }
+  const cd = document.getElementById("soon-cd");
+  if(CONFIG.comingSoon || !CONFIG.launchAt){ if(cd) cd.hidden = true; return; }
+  cd.hidden = false;
+  let diff = left;
+  const h = Math.floor(diff/3600000); diff -= h*3600000;
+  const m = Math.floor(diff/60000);   diff -= m*60000;
+  const s = Math.floor(diff/1000);
+  document.getElementById("scd-h").textContent = h;
+  document.getElementById("scd-m").textContent = m;
+  document.getElementById("scd-s").textContent = s;
+}
+if((CONFIG.comingSoon || launchLeft() > 0) && !isPreview){
+  document.getElementById("soon").hidden = false;
+  document.body.style.overflow = "hidden";
+  soonTick();
+  if(!CONFIG.comingSoon) soonTimer = setInterval(soonTick, 1000);
+}
 </script>
 </body>
 </html>
