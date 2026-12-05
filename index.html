@@ -178,6 +178,7 @@
   .sz{display:flex; flex-direction:column; gap:5px; align-items:center}
   .sz span{font-size:.78rem; font-weight:600; color:var(--ink-soft)}
   .sz select{text-align:center; text-align-last:center; padding:11px 24px 11px 8px !important; background-position:right 8px center !important}
+  .sz-out{font-style:normal; font-size:.6rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:#B3482F; border-radius:999px; padding:2px 7px; margin-top:-2px}
   .totalrow{display:flex; justify-content:space-between; align-items:baseline; border-top:1.5px solid var(--ink); margin-top:22px; padding:14px 2px 16px}
   .totalrow b{font-family:'Fraunces'; font-size:1.5rem}
   #o-err{border-left-color:#B3482F; color:#B3482F}
@@ -225,6 +226,7 @@ const CONFIG = {
   tierPadrino:   "200.000 ₲",               // Stufe 3
   color:       { es:"Blanco", de:"Weiß" },
   sizes:       "S · M · L · XL · XXL",
+  soldOut:     ["XL"],                         // ausverkaufte Größen — bekommen "Agotado"-Badge, bleiben aber bestellbar (nächste Tanda)
   material:    "100% Baumwolle",
 
   deadline:    "",                             // leer = Aktion läuft offen (kein Countdown); später Datum eintragen z.B. "2026-12-10T23:59:00" → Countdown + Bestellschluss aktiv
@@ -469,6 +471,8 @@ const T = {
     o_ig:"Instagram (opcional)",
     o_sizes:"Talles y cantidad",
     o_size_hint:"El calce es normal, tirando a amplio — si dudás entre dos talles, elegí el menor.",
+    o_soldout:"Agotado",
+    o_soldout_tip:"Primera tanda agotada — tu pedido entra en la próxima producción.",
     o_amount:"¿Cuánto querés aportar por camiseta?",
     ot_base:"Precio base", ot_sol:"Solidario ❤️", ot_pad:"Padrino 🐾",
     ot_otro:"Otro monto — desde 100.000 ₲, sin tope",
@@ -533,6 +537,8 @@ const T = {
     o_ig:"Instagram (optional)",
     o_sizes:"Größen und Anzahl",
     o_size_hint:"Das Shirt fällt normal bis eher locker aus — wenn du zwischen zwei Größen schwankst, nimm die kleinere.",
+    o_soldout:"Ausverkauft",
+    o_soldout_tip:"Erste Auflage ausverkauft — deine Bestellung geht in die nächste Produktion.",
     o_amount:"Wie viel möchtest du pro Shirt geben?",
     ot_base:"Basispreis", ot_sol:"Solidario ❤️", ot_pad:"Padrino 🐾",
     ot_otro:"Eigener Betrag — ab 100.000 ₲, ohne Deckel",
@@ -589,7 +595,23 @@ function applyLang(l){
     if(t[k]!==undefined) el.placeholder = t[k];
   });
   fillDynamic();
+  markSoldOut(t);
   document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active", b.dataset.lang===l));
+}
+function markSoldOut(t){
+  (CONFIG.soldOut||[]).forEach(sz=>{
+    const sel = document.getElementById("q-"+sz);
+    if(!sel) return;
+    const cell = sel.parentElement;
+    let badge = cell.querySelector(".sz-out");
+    if(!badge){
+      badge = document.createElement("em");
+      badge.className = "sz-out";
+      cell.insertBefore(badge, sel);
+    }
+    badge.textContent = t.o_soldout;
+    cell.title = t.o_soldout_tip;
+  });
 }
 function fillDynamic(){
   document.querySelectorAll(".sh").forEach(e=>e.textContent=CONFIG.shelterName);
