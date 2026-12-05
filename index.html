@@ -178,7 +178,12 @@
   .sz{display:flex; flex-direction:column; gap:5px; align-items:center}
   .sz span{font-size:.78rem; font-weight:600; color:var(--ink-soft)}
   .sz select{text-align:center; text-align-last:center; padding:11px 24px 11px 8px !important; background-position:right 8px center !important}
-  .sz-out{font-style:normal; font-size:.6rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:#B3482F; border-radius:999px; padding:2px 7px; margin-top:-2px}
+  .sz-wrap{position:relative; align-self:stretch}
+  .sz-wrap select{width:100%}
+  .sz-out{position:absolute; bottom:0; left:50%; transform:translate(-50%,55%) rotate(-4deg); z-index:1; pointer-events:none;
+    font-style:normal; font-size:.56rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap;
+    color:#fff; background:var(--accent-dark); border:2px solid var(--card); border-radius:999px; padding:2px 8px;
+    box-shadow:0 1px 4px rgba(38,33,29,.18)}
   .totalrow{display:flex; justify-content:space-between; align-items:baseline; border-top:1.5px solid var(--ink); margin-top:22px; padding:14px 2px 16px}
   .totalrow b{font-family:'Fraunces'; font-size:1.5rem}
   #o-err{border-left-color:#B3482F; color:#B3482F}
@@ -602,14 +607,18 @@ function markSoldOut(t){
   (CONFIG.soldOut||[]).forEach(sz=>{
     const sel = document.getElementById("q-"+sz);
     if(!sel) return;
-    const cell = sel.parentElement;
-    let badge = cell.querySelector(".sz-out");
-    if(!badge){
-      badge = document.createElement("em");
+    const cell = sel.closest(".sz");
+    let wrap = cell.querySelector(".sz-wrap");
+    if(!wrap){
+      wrap = document.createElement("div");
+      wrap.className = "sz-wrap";
+      sel.parentElement.insertBefore(wrap, sel);
+      wrap.appendChild(sel);
+      const badge = document.createElement("em");
       badge.className = "sz-out";
-      cell.insertBefore(badge, sel);
+      wrap.appendChild(badge);
     }
-    badge.textContent = t.o_soldout;
+    wrap.querySelector(".sz-out").textContent = t.o_soldout;
     cell.title = t.o_soldout_tip;
   });
 }
