@@ -182,6 +182,7 @@
   .sz-soldout select{opacity:.45; background-color:var(--paper-2)}
   .sz-out{font-style:normal; font-size:.6rem; font-weight:500; letter-spacing:.03em; color:var(--ink-soft); text-align:center; line-height:1.3; margin-top:1px}
   .soldout-note{font-size:.85rem; line-height:1.5; color:var(--ink-soft); background:var(--paper-2); border-left:3px solid var(--accent); border-radius:6px; padding:10px 14px; margin:10px 0 0}
+  .ship-note{font-size:.82rem; line-height:1.5; color:var(--ink-soft); margin:8px 0 0}
   .totalrow{display:flex; justify-content:space-between; align-items:baseline; border-top:1.5px solid var(--ink); margin-top:22px; padding:14px 2px 16px}
   .totalrow b{font-family:'Fraunces'; font-size:1.5rem}
   #o-err{border-left-color:#B3482F; color:#B3482F}
@@ -361,6 +362,7 @@ const CONFIG = {
         <div class="sz"><span>XXL</span><select id="q-XXL"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
       </div>
       <p class="soldout-note" id="soldout-note" hidden></p>
+      <p class="ship-note" data-i="o_ship_delay"></p>
 
       <label class="flabel" data-i="o_amount"></label>
       <div class="opts" id="o-amt">
@@ -477,6 +479,7 @@ const T = {
     o_size_hint:"El calce es normal, tirando a amplio — si dudás entre dos talles, elegí el menor.",
     o_soldout:"Agotado — vuelve pronto",
     o_soldout_note:"Talles {sizes}: agotados por ahora — igual podés pedirlos ya y recibís tu pedido apenas tu talle vuelva a estar en stock. El envío tarda solo 1–2 semanas más.",
+    o_ship_delay:"Si tu talle está temporalmente agotado, el envío puede tardar hasta 2 semanas.",
     o_soldout_join:" y ",
     o_soldout_tip:"Primera tanda agotada — tu pedido entra en la próxima producción.",
     o_amount:"¿Cuánto querés aportar por camiseta?",
@@ -545,6 +548,7 @@ const T = {
     o_size_hint:"Das Shirt fällt normal bis eher locker aus — wenn du zwischen zwei Größen schwankst, nimm die kleinere.",
     o_soldout:"Vergriffen — bald wieder da",
     o_soldout_note:"Größe {sizes}: gerade vergriffen — du kannst trotzdem jetzt schon bestellen und bekommst deine Lieferung, sobald deine Größe wieder da ist. Der Versand dauert dann nur 1–2 Wochen länger.",
+    o_ship_delay:"Wenn deine Größe gerade vergriffen ist, kann der Versand bis zu 2 Wochen dauern.",
     o_soldout_join:" und ",
     o_soldout_tip:"Erste Auflage vergriffen — deine Bestellung geht in die nächste Produktion.",
     o_amount:"Wie viel möchtest du pro Shirt geben?",
