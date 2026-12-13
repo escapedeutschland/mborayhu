@@ -230,7 +230,7 @@ const CONFIG = {
   tierPadrino:   "200.000 ₲",               // Stufe 3
   color:       { es:"Blanco", de:"Weiß" },
   sizes:       "S · M · L · XL · XXL",
-  soldOut:     ["XL","XXL"],                   // ENDGÜLTIG ausverkaufte Größen (Aktion endet nach Tanda 2, kein Restock — Auswahl deaktiviert; 13.12.: XXL beide Stück vergeben (Teresa+Sophie), XL 9/10 vergeben — 1 Puffer, bleibt trotzdem zu)
+  stock:       { S:16, M:13, L:4, XL:1, XXL:0 }, // REALER Restbestand je Größe (Stand 13.12.) — Dropdowns bieten genau so viele an (gekappt bei 10 = Firestore-Rules-Limit); 0 = ausverkauft/gesperrt. Nach jeder Bestellung hier runterzählen!
   material:    "100% Baumwolle",
 
   deadline:    "",                             // leer = Aktion läuft offen (kein Countdown); später Datum eintragen z.B. "2026-12-10T23:59:00" → Countdown + Bestellschluss aktiv
@@ -478,7 +478,8 @@ const T = {
     o_sizes:"Talles y cantidad",
     o_size_hint:"El calce es normal, tirando a amplio — si dudás entre dos talles, elegí el menor.",
     o_soldout:"Agotado",
-    o_soldout_note:"Talles {sizes}: agotados definitivamente — todas las unidades ya tienen dueño. ¡Gracias por el apoyo increíble! Los demás talles siguen disponibles.",
+    o_soldout_note:"{sizes}: stock agotado — todas las unidades ya tienen dueño. ¡Gracias por el apoyo increíble! Los demás talles siguen disponibles.",
+    o_soldout_one:"Talle ", o_soldout_many:"Talles ",
     o_ship_delay:"Si tu talle está temporalmente agotado, el envío puede tardar hasta 2 semanas.",
     o_soldout_join:" y ",
     o_soldout_tip:"Agotado — todas las unidades de este talle ya están vendidas.",
@@ -547,7 +548,8 @@ const T = {
     o_sizes:"Größen und Anzahl",
     o_size_hint:"Das Shirt fällt normal bis eher locker aus — wenn du zwischen zwei Größen schwankst, nimm die kleinere.",
     o_soldout:"Ausverkauft",
-    o_soldout_note:"Größen {sizes}: endgültig ausverkauft — alle Stück haben schon ein Zuhause. Danke für den Wahnsinns-Support! Alle anderen Größen sind weiter verfügbar.",
+    o_soldout_note:"{sizes}: endgültig ausverkauft — alle Stück haben schon ein Zuhause. Danke für den Wahnsinns-Support! Alle anderen Größen sind weiter verfügbar.",
+    o_soldout_one:"Größe ", o_soldout_many:"Größen ",
     o_ship_delay:"Wenn deine Größe gerade vergriffen ist, kann der Versand bis zu 2 Wochen dauern.",
     o_soldout_join:" und ",
     o_soldout_tip:"Ausverkauft — alle Stück dieser Größe sind vergeben.",
@@ -595,6 +597,23 @@ const T = {
 };
 
 let lang = "es";
+CONFIG.soldOut = Object.keys(CONFIG.stock||{}).filter(k=>(CONFIG.stock[k]||0)<=0);
+function buildSizeOptions(){
+  Object.keys(CONFIG.stock||{}).forEach(sz=>{
+    const sel = document.getElementById("q-"+sz);
+    if(!sel) return;
+    const max = Math.min(CONFIG.stock[sz]||0, 10);
+    const cur = sel.value;
+    sel.innerHTML = "";
+    for(let i=0;i<=max;i++){
+      const o = document.createElement("option");
+      o.textContent = i;
+      sel.appendChild(o);
+    }
+    if(cur && Number(cur)<=max) sel.value = cur;
+  });
+}
+buildSizeOptions();
 function applyLang(l){
   lang = l; document.documentElement.lang = l;
   const t = T[l];
@@ -634,7 +653,8 @@ function markSoldOut(t){
       const list = szs.length > 1
         ? szs.slice(0,-1).join(", ") + (t.o_soldout_join||" / ") + szs[szs.length-1]
         : szs[0];
-      note.textContent = t.o_soldout_note.replace("{sizes}", list);
+      const pre = szs.length > 1 ? (t.o_soldout_many||"") : (t.o_soldout_one||"");
+      note.textContent = t.o_soldout_note.replace("{sizes}", pre + list);
       note.hidden = false;
     } else {
       note.hidden = true;
