@@ -230,7 +230,7 @@ const CONFIG = {
   tierPadrino:   "200.000 ₲",               // Stufe 3
   color:       { es:"Blanco", de:"Weiß" },
   sizes:       "S · M · L · XL · XXL",
-  soldOut:     ["XL"],                         // ENDGÜLTIG ausverkaufte Größen (seit 13.12.: Aktion endet nach Tanda 2, kein Restock — Auswahl wird deaktiviert; XL: alle 10 Stück beider Tandas vergeben)
+  soldOut:     ["XL","XXL"],                   // ENDGÜLTIG ausverkaufte Größen (Aktion endet nach Tanda 2, kein Restock — Auswahl deaktiviert; 13.12.: XXL beide Stück vergeben (Teresa+Sophie), XL 9/10 vergeben — 1 Puffer, bleibt trotzdem zu)
   material:    "100% Baumwolle",
 
   deadline:    "",                             // leer = Aktion läuft offen (kein Countdown); später Datum eintragen z.B. "2026-12-10T23:59:00" → Countdown + Bestellschluss aktiv
@@ -478,7 +478,7 @@ const T = {
     o_sizes:"Talles y cantidad",
     o_size_hint:"El calce es normal, tirando a amplio — si dudás entre dos talles, elegí el menor.",
     o_soldout:"Agotado",
-    o_soldout_note:"Talle {sizes}: agotado definitivamente — todas las unidades ya tienen dueño. ¡Gracias por el apoyo increíble! Los demás talles siguen disponibles.",
+    o_soldout_note:"Talles {sizes}: agotados definitivamente — todas las unidades ya tienen dueño. ¡Gracias por el apoyo increíble! Los demás talles siguen disponibles.",
     o_ship_delay:"Si tu talle está temporalmente agotado, el envío puede tardar hasta 2 semanas.",
     o_soldout_join:" y ",
     o_soldout_tip:"Agotado — todas las unidades de este talle ya están vendidas.",
@@ -547,7 +547,7 @@ const T = {
     o_sizes:"Größen und Anzahl",
     o_size_hint:"Das Shirt fällt normal bis eher locker aus — wenn du zwischen zwei Größen schwankst, nimm die kleinere.",
     o_soldout:"Ausverkauft",
-    o_soldout_note:"Größe {sizes}: endgültig ausverkauft — alle Stück haben schon ein Zuhause. Danke für den Wahnsinns-Support! Alle anderen Größen sind weiter verfügbar.",
+    o_soldout_note:"Größen {sizes}: endgültig ausverkauft — alle Stück haben schon ein Zuhause. Danke für den Wahnsinns-Support! Alle anderen Größen sind weiter verfügbar.",
     o_ship_delay:"Wenn deine Größe gerade vergriffen ist, kann der Versand bis zu 2 Wochen dauern.",
     o_soldout_join:" und ",
     o_soldout_tip:"Ausverkauft — alle Stück dieser Größe sind vergeben.",
