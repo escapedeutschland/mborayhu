@@ -230,7 +230,7 @@ const CONFIG = {
   tierPadrino:   "200.000 ₲",               // Stufe 3
   color:       { es:"Blanco", de:"Weiß" },
   sizes:       "S · M · L · XL · XXL",
-  stock:       { S:5, M:8, L:2, XL:2, XXL:0 }, // Voll abgeglichen 23.12. (xlsx): Tanda 2 (12S/19M/10L/5XL/2XXL, lt. Produzent) + Lager 1L, minus alle offenen Lieferungen (unbezahlte Reservierungen Hernán/María Irene/Jessica am 23.12. FREIGEGEBEN, Leilan bleibt). ACHTUNG: Beim Abholen 30.12. Größen NACHZÄHLEN (Tanda-1-Split stimmte nicht!) und ggf. rekalibrieren. (physisch gezählt 13.12.: Lager 1S+1L + Tanda 2 unterwegs 12S/19M/10L/5XL/2XXL, minus alle Reservierungen inkl. unbezahlter) — Dropdowns bieten genau so viele an (Kappung 10 = Firestore-Rules-Limit); 0 = ausverkauft/gesperrt. Nach jeder Bestellung runterzählen!
+  stock:       { S:5, M:8, L:2, XL:1, XXL:0 }, // Voll abgeglichen 23.12. (xlsx): Tanda 2 (12S/19M/10L/5XL/2XXL, lt. Produzent) + Lager 1L, minus alle offenen Lieferungen (unbezahlte Reservierungen Hernán/María Irene/Jessica am 23.12. FREIGEGEBEN, Leilan bleibt). ACHTUNG: Beim Abholen 30.12. Größen NACHZÄHLEN (Tanda-1-Split stimmte nicht!) und ggf. rekalibrieren. (physisch gezählt 13.12.: Lager 1S+1L + Tanda 2 unterwegs 12S/19M/10L/5XL/2XXL, minus alle Reservierungen inkl. unbezahlter) — Dropdowns bieten genau so viele an (Kappung 10 = Firestore-Rules-Limit); 0 = ausverkauft/gesperrt. Nach jeder Bestellung runterzählen!
   material:    "100% Baumwolle",
 
   deadline:    "",                             // leer = Aktion läuft offen (kein Countdown); später Datum eintragen z.B. "2026-12-10T23:59:00" → Countdown + Bestellschluss aktiv
